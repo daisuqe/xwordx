@@ -1,0 +1,16 @@
+{
+  "name": "XWORDX",
+  "short_name": "XWORDX",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#050a0b",
+  "theme_color": "#050a0b"
+}

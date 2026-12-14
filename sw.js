@@ -1,0 +1,180 @@
+// XWORDX service worker: ネットワーク優先 (オンラインなら毎回最新を取り、保存し直す。オフラインのときだけ保存した版を返す)
+const CACHE = "xwordx-v1";
+const PRECACHE = [
+  "./",
+  "index.html",
+  "style.css",
+  "game.js",
+  "dict.js",
+  "rank.js",
+  "roster.js",
+  "player-data.js",
+  "voice.js",
+  "yodaka.woff",
+  "fonts/NotoSansJP-Bold-hira.woff2",
+  "favicon-16.png",
+  "favicon-32.png",
+  "favicon-48.png",
+  "apple-touch-icon.png",
+  "manifest.webmanifest",
+  "data/nouns.bin",
+  "characters/BERI.png",
+  "characters/BUBI.png",
+  "characters/DAHE.png",
+  "characters/DEPI.png",
+  "characters/DERI.png",
+  "characters/DEZO.png",
+  "characters/DOLO.png",
+  "characters/DOSI.png",
+  "characters/FADI.png",
+  "characters/FADU.png",
+  "characters/FAVE.png",
+  "characters/FIPE.png",
+  "characters/FOBU.png",
+  "characters/FOKU.png",
+  "characters/FULE.png",
+  "characters/GEGI.png",
+  "characters/GENI.png",
+  "characters/GIHI.png",
+  "characters/GILA.png",
+  "characters/GOHU.png",
+  "characters/GOLE.png",
+  "characters/GOVO.png",
+  "characters/HAPE.png",
+  "characters/HEDO.png",
+  "characters/HEKI.png",
+  "characters/HELE.png",
+  "characters/HENE.png",
+  "characters/HIPU.png",
+  "characters/HOBE.png",
+  "characters/HUNE.png",
+  "characters/HUTU.png",
+  "characters/KABI.png",
+  "characters/KASI.png",
+  "characters/KEVA.png",
+  "characters/KIFA.png",
+  "characters/KIGU.png",
+  "characters/KOFE.png",
+  "characters/KOGE.png",
+  "characters/KUKA.png",
+  "characters/LEKA.png",
+  "characters/LEZI.png",
+  "characters/LOGA.png",
+  "characters/LULI.png",
+  "characters/LURI.png",
+  "characters/MAHA.png",
+  "characters/MEBE.png",
+  "characters/MEMO.png",
+  "characters/MILE.png",
+  "characters/MIPU.png",
+  "characters/MUSI.png",
+  "characters/NAZI.png",
+  "characters/NEHA.png",
+  "characters/NESA.png",
+  "characters/NIPO.png",
+  "characters/NUFU.png",
+  "characters/NUSI.png",
+  "characters/PESI.png",
+  "characters/PIGU.png",
+  "characters/PIZU.png",
+  "characters/PODO.png",
+  "characters/PODU.png",
+  "characters/PUHE.png",
+  "characters/REFA.png",
+  "characters/RIFI.png",
+  "characters/ROLA.png",
+  "characters/RUGA.png",
+  "characters/RUMI.png",
+  "characters/RUTE.png",
+  "characters/SAPA.png",
+  "characters/SAVI.png",
+  "characters/SENA.png",
+  "characters/SEPA.png",
+  "characters/SIPU.png",
+  "characters/SOVE.png",
+  "characters/SUDA.png",
+  "characters/SUVA.png",
+  "characters/TAFO.png",
+  "characters/TAGI.png",
+  "characters/TAZA.png",
+  "characters/TELU.png",
+  "characters/TENE.png",
+  "characters/TIHI.png",
+  "characters/TIHU.png",
+  "characters/TONE.png",
+  "characters/VAFO.png",
+  "characters/VAME.png",
+  "characters/VEBA.png",
+  "characters/VIRO.png",
+  "characters/VOHA.png",
+  "characters/VONA.png",
+  "characters/VOTO.png",
+  "characters/VUKO.png",
+  "characters/ZEKU.png",
+  "characters/ZIKA.png",
+  "characters/ZIRO.png",
+  "characters/ZOME.png",
+  "characters/ZOVO.png",
+  "characters/ZOZE.png",
+  "characters/ZUBE.png",
+  "characters/lose.png",
+  "characters/tear.png",
+  "characters/win.png",
+  "characters/parts/eye1.png",
+  "characters/parts/eye10.png",
+  "characters/parts/eye11.png",
+  "characters/parts/eye12.png",
+  "characters/parts/eye13.png",
+  "characters/parts/eye14.png",
+  "characters/parts/eye15.png",
+  "characters/parts/eye16.png",
+  "characters/parts/eye17.png",
+  "characters/parts/eye18.png",
+  "characters/parts/eye2.png",
+  "characters/parts/eye3.png",
+  "characters/parts/eye4.png",
+  "characters/parts/eye5.png",
+  "characters/parts/eye6.png",
+  "characters/parts/eye7.png",
+  "characters/parts/eye8.png",
+  "characters/parts/eye9.png",
+  "characters/parts/mouth1.png",
+  "characters/parts/mouth10.png",
+  "characters/parts/mouth2.png",
+  "characters/parts/mouth3.png",
+  "characters/parts/mouth4.png",
+  "characters/parts/mouth5.png",
+  "characters/parts/mouth7.png",
+  "characters/parts/mouth8.png",
+  "characters/parts/mouth9.png"
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(
+    caches.open(CACHE).then((c) => Promise.all(PRECACHE.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {})))).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  const url = new URL(req.url);
+  // 外部のサーバー (Wiktionary など) や GET 以外・Range 要求は扱わない
+  if (req.method !== "GET" || url.origin !== location.origin || req.headers.has("range")) return;
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === "navigate" ? caches.match("index.html", { ignoreSearch: true }) : undefined) || Response.error())
+      )
+  );
+});

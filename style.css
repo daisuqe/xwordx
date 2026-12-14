@@ -718,3 +718,7 @@ img, canvas { -webkit-user-drag: none; user-drag: none; }
 /* アプリ一覧ボタン: スマホも PC も 32px (16x16 の 2 倍) */
 .apps-open, .apps-open canvas, .apps-open:hover { width: 32px; height: 32px; }
 @media (min-width: 600px) { .apps-open, .apps-open canvas { width: 32px; height: 32px; } }
+
+/* アプリ一覧ボタン: HOW TO PLAY と同じ高さの右端に置く */
+.help-row { position: relative; width: 100%; }
+.help-row .apps-open { top: 50%; right: 14px; transform: translateY(-50%); }

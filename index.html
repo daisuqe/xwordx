@@ -17,18 +17,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050a0b">
 <title>XWORDX</title>
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261027">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261027">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=20261027">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261027">
-<link rel="stylesheet" href="style.css?v=20261027">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261028">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261028">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=20261028">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png?v=20261028">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261028">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=20261028">
 </head>
 <body>
 <main class="app">
 
   <!-- TITLE -->
   <section id="title-view" class="title-view" aria-label="Title">
-    <button id="apps-open" class="apps-open" type="button" aria-label="App list" aria-haspopup="dialog"><canvas id="apps-icon" width="16" height="16" aria-hidden="true"></canvas></button>
     <header class="brand">
       <i class="gem blue" aria-hidden="true"></i><h1>XWORDX</h1><i class="gem red" aria-hidden="true"></i>
     </header>
@@ -43,7 +44,10 @@
     </div>
 
     <button id="edit-open" class="help-button" type="button">CHARACTER EDIT</button>
+    <div class="help-row">
     <button id="help-open" class="help-button" type="button">HOW TO PLAY</button>
+      <button id="apps-open" class="apps-open" type="button" aria-label="App list" aria-haspopup="dialog"><canvas id="apps-icon" width="16" height="16" aria-hidden="true"></canvas></button>
+    </div>
 
     <footer class="credits">
       <p>DICTIONARY: <a href="https://www.edrdg.org/jmdict/j_jmdict.html" target="_blank" rel="noopener">JMDICT</a> / <a href="https://www.edrdg.org/kanjidic/kanjd2index_legacy.html" target="_blank" rel="noopener">KANJIDIC2</a>,
@@ -344,6 +348,11 @@
 <script src="roster.js"></script>
 <script src="player-data.js"></script>
 <script src="voice.js"></script>
-<script type="module" src="game.js?v=20261027"></script>
+<script type="module" src="game.js?v=20261028"></script>
+<script>
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+</script>
 </body>
 </html>
