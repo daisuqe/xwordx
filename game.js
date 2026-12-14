@@ -1258,7 +1258,8 @@ async function lookupWord(display, canonWord) {
 const glossShards = new Map();
 async function glossLookup(canonWord) {
   const key = canon(canonWord), first = key.codePointAt(0).toString(16);
-  if (!glossShards.has(first)) glossShards.set(first, fetch(`data/gloss/${first}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+  // gzip で保存してあるので、ブラウザの DecompressionStream で開く
+  if (!glossShards.has(first)) glossShards.set(first, fetch(`data/gloss/${first}.json.gz`).then((r) => (r.ok ? new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json() : {})).catch(() => ({})));
   return (await glossShards.get(first))[key] || null;
 }
 const wiEl = $("word-info");
