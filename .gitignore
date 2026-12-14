@@ -4,3 +4,7 @@ _work/
 # Python
 __pycache__/
 *.pyc
+
+# 公開不要の作業用ファイル
+/tools/
+/README.md
