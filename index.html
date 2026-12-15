@@ -17,13 +17,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050a0b">
 <title>XWORDX</title>
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261029">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261029">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=20261029">
-<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png?v=20261029">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261029">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=20261030">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=20261030">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=20261030">
+<link rel="icon" type="image/png" sizes="180x180" href="apple-touch-icon.png?v=20261030">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261030">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=20261029">
+<link rel="stylesheet" href="style.css?v=20261030">
 </head>
 <body>
 <main class="app">
@@ -207,6 +207,12 @@
         </ul>
       </section>
     </div>
+
+    <section class="help-block offline-block">
+      <ul><li><span data-l="ja" lang="ja">下のオフラインモードスイッチをオンにすると電波の届かない場所でも遊べます</span><span data-l="en" hidden>TURN ON THE OFFLINE MODE SWITCH BELOW TO PLAY WITHOUT A SIGNAL.</span></li></ul>
+      <div class="offline-row"><span class="offline-label"><span data-l="ja" lang="ja">オフラインモード</span><span data-l="en" hidden>OFFLINE MODE</span></span>
+        <button id="offline-switch" class="switch" type="button" role="switch" aria-checked="false" aria-label="Offline mode"><i></i></button></div>
+    </section>
   </section>
 
   <!-- CHARACTER EDIT -->
@@ -348,11 +354,6 @@
 <script src="roster.js"></script>
 <script src="player-data.js"></script>
 <script src="voice.js"></script>
-<script type="module" src="game.js?v=20261029"></script>
-<script>
-  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-  }
-</script>
+<script type="module" src="game.js?v=20261030"></script>
 </body>
 </html>

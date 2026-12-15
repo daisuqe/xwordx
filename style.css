@@ -722,3 +722,14 @@ img, canvas { -webkit-user-drag: none; user-drag: none; }
 /* アプリ一覧ボタン: HOW TO PLAY と同じ高さの右端に置く */
 .help-row { position: relative; width: 100%; }
 .help-row .apps-open { top: 50%; right: 14px; transform: translateY(-50%); }
+
+/* オフラインモードのスイッチ (HOW TO PLAY の一番下) */
+.offline-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0 4px; }
+.offline-label { font: 21px yodaka, monospace; letter-spacing: .12em; color: #b4ffdb; }
+.offline-label [lang="ja"] { font-family: yodaka, monospace; }
+.switch { position: relative; flex: none; width: 56px; height: 30px; padding: 0; border: 1px solid #3a4a44; border-radius: 15px; background: #1a2421; transition: background .2s, border-color .2s; }
+.switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #9fb3aa; transition: transform .2s, background .2s; }
+.switch[aria-checked="true"] { background: #1f9d55; border-color: #6dffa8; box-shadow: 0 0 10px #2fc16a66; }
+.switch[aria-checked="true"] i { transform: translateX(26px); background: #fff; }
+.switch:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.switch:disabled { opacity: .4; }

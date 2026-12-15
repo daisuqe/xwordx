@@ -1621,6 +1621,7 @@ function setHelpLang(lang) {
   $("help-ja").hidden = lang !== "ja";
   $("help-en").hidden = lang !== "en";
   $("help-lang").textContent = lang === "ja" ? "ENGLISH" : "JAPANESE";
+  document.querySelectorAll(".offline-block [data-l]").forEach((el) => { el.hidden = el.dataset.l !== lang; });
   try { localStorage.setItem("xwordx-help-lang", lang); } catch (e) { /* 保存できなくても動く */ }
 }
 setHelpLang(helpLang);
@@ -1967,4 +1968,31 @@ if (new URLSearchParams(location.search).has("debug")) {
       (document.activeElement === no ? yes : no).focus();
     }
   }, true);
+}
+
+// ===== オフラインモード (HOW TO PLAY の一番下のスイッチ。サービスワーカーのオン/オフ。初期値はオフ) =====
+{
+  const sw = $("offline-switch");
+  const can = "serviceWorker" in navigator && /^https?:$/.test(location.protocol);
+  let on = false;
+  try { on = localStorage.getItem("xwordx-offline") === "1"; } catch (e) { /* 保存できなくても動く */ }
+  async function applyOffline() {
+    sw.setAttribute("aria-checked", on ? "true" : "false");
+    if (!can) return;
+    try {
+      if (on) await navigator.serviceWorker.register("sw.js");
+      else {
+        for (const reg of await navigator.serviceWorker.getRegistrations()) await reg.unregister();
+        for (const k of await caches.keys()) if (k.startsWith("xwordx-")) await caches.delete(k);
+      }
+    } catch (e) { /* つながらない・非対応でも、ゲームは止めない */ }
+  }
+  if (!can) sw.disabled = true;
+  sw.addEventListener("click", () => {
+    on = !on;
+    try { localStorage.setItem("xwordx-offline", on ? "1" : "0"); } catch (e) { /* 保存できなくても動く */ }
+    applyOffline();
+  });
+  window.addEventListener("load", applyOffline);
+  if (document.readyState === "complete") applyOffline();
 }
